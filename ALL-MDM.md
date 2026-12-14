@@ -16,6 +16,7 @@ O código da Headwind fica intacto; as mudanças se limitam à aparência, aos t
 | `server/src/main/webapp/localization/pt_PT.js` | Textos adaptados para o português do Brasil (o navegador em pt-BR usa este arquivo) |
 | `server/src/main/webapp/app/components/main/controller/summary.controller.js` | Cores do semáforo nos gráficos do resumo |
 | `server/src/main/webapp/app/components/main/controller/configurations.controller.js` | Reconhece o agente ALL (`br.com.alltecnologias.mdm`) ao criar configurações |
+| `Configuration`, `ConfigurationMapper`, `SyncResponse`, `SyncResource`, `db.changelog.xml`, `configuration.html` | Opção "Usar MAC real do aparelho" (coluna `wifiDeviceMac`; o nome e a senha do Wi-Fi só vão ao aparelho com ela marcada) |
 | `.github/workflows/build-war.yml` | Compila o WAR e publica no Releases |
 | `ALL_VERSION` | Versão da ALL (`X.Y.Z`); mude aqui para lançar uma versão nova. A base Headwind vai na descrição da release |
 
