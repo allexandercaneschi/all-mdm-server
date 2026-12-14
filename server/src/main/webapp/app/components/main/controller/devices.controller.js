@@ -1078,9 +1078,48 @@ angular.module('headwind-kiosk')
     })
     .controller('DeviceModalController',
         function ($scope, $modalInstance, deviceService, configurationService, groupService, device, settings,
-                  localization, authService, confirmModal) {
+                  localization, authService, confirmModal, wifiNetworksHelper) {
 
             $scope.canEditDevice = authService.hasPermission('edit_devices');
+
+            // ALL MDM: Wi-Fi networks of this device, added to the ones of its configuration
+            $scope.wifiNetworks = [];
+            $scope.savedWifiNetworks = [];
+            $scope.wifiLoaded = false;
+            var originalWifiNetworks;
+
+            if ($scope.canEditDevice && device.id) {
+                deviceService.getDeviceWifiNetworks({id: device.id}, function (response) {
+                    if (response.status === 'OK') {
+                        $scope.wifiNetworks = response.data.networks || [];
+                        $scope.savedWifiNetworks = response.data.saved || [];
+                        originalWifiNetworks = angular.toJson(wifiNetworksHelper.clean($scope.wifiNetworks).list);
+                        $scope.wifiLoaded = true;
+                    }
+                });
+            }
+
+            $scope.addWifiNetwork = function () {
+                $scope.wifiNetworks.push({ssid: '', password: '', securityType: 'WPA', deviceMac: true});
+            };
+
+            $scope.removeWifiNetwork = function (index) {
+                $scope.wifiNetworks.splice(index, 1);
+            };
+
+            $scope.isNewWifiNetwork = function (saved) {
+                return !$scope.wifiNetworks.some(function (network) {
+                    return (network.ssid || '').trim() === saved.ssid;
+                });
+            };
+
+            $scope.hasNewWifiNetworks = function () {
+                return $scope.savedWifiNetworks.some($scope.isNewWifiNetwork);
+            };
+
+            $scope.importWifiNetwork = function (saved) {
+                $scope.wifiNetworks.push(wifiNetworksHelper.fromSaved(saved));
+            };
 
             $scope.migratingDevice = device.hasOwnProperty('oldNumber') && device.oldNumber !== null;
             $scope.migrationHint = $scope.migratingDevice ? localization.localize('form.device.number.locked') : null;
@@ -1119,12 +1158,33 @@ angular.module('headwind-kiosk')
 
             $scope.loading = false;
 
-            var saveCompletion = function(targetService, pathParams, request) {
-                targetService(pathParams, request, function (response) {
+            // The device is saved first; the Wi-Fi list only when it was changed
+            var saveWifiNetworks = function () {
+                var list = $scope.wifiLoaded ? wifiNetworksHelper.clean($scope.wifiNetworks).list : null;
+                if (!list || angular.toJson(list) === originalWifiNetworks) {
+                    $scope.loading = false;
+                    $modalInstance.close();
+                    return;
+                }
+                deviceService.saveDeviceWifiNetworks({id: device.id}, list, function (response) {
                     $scope.loading = false;
                     if (response.status === 'OK') {
                         $modalInstance.close();
                     } else {
+                        $scope.errorMessage = localization.localizeServerResponse(response);
+                    }
+                }, function () {
+                    $scope.loading = false;
+                    $scope.errorMessage = localization.localize('error.request.failure');
+                });
+            };
+
+            var saveCompletion = function(targetService, pathParams, request) {
+                targetService(pathParams, request, function (response) {
+                    if (response.status === 'OK') {
+                        saveWifiNetworks();
+                    } else {
+                        $scope.loading = false;
                         $scope.errorMessage = localization.localizeServerResponse(response);
                     }
                 }, function () {
@@ -1144,6 +1204,8 @@ angular.module('headwind-kiosk')
                     $scope.errorMessage = localization.localize('error.empty.group');
                 } else if (/[\/?&]/.test($scope.device.number)) {
                     $scope.errorMessage = localization.localize('error.invalid.character');
+                } else if ($scope.wifiLoaded && wifiNetworksHelper.clean($scope.wifiNetworks).error) {
+                    $scope.errorMessage = localization.localize(wifiNetworksHelper.clean($scope.wifiNetworks).error);
                 } else {
                     $scope.device.groups = $scope.groupsSelection;
 

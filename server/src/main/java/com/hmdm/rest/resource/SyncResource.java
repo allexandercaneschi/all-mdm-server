@@ -422,8 +422,8 @@ public class SyncResource {
         data.setKioskScreenOn(configuration.getKioskScreenOn() != null && configuration.getKioskScreenOn() ? true : null);
         data.setRestrictions(configuration.getRestrictions());
 
-        // ALL MDM: Wi-Fi networks of the configuration
-        setWifiNetworks(data, configuration);
+        // ALL MDM: Wi-Fi networks of the configuration and of this device
+        setWifiNetworks(data, configuration, dbDevice.getId());
 
         if (settings != null) {
             if (settings.isCustomSend1()) {
@@ -694,23 +694,12 @@ public class SyncResource {
         return result;
     }
 
-    private static void setWifiNetworks(SyncResponse data, Configuration configuration) {
-        List<WifiNetwork> networks = new ArrayList<>();
-        String json = configuration.getWifiNetworks();
-        if (json != null && !json.trim().isEmpty()) {
-            try {
-                for (WifiNetwork network : new ObjectMapper().readValue(json, WifiNetwork[].class)) {
-                    if (network.getSsid() != null && !network.getSsid().trim().isEmpty()) {
-                        networks.add(network);
-                    }
-                }
-            } catch (IOException e) {
-                logger.warn("Invalid Wi-Fi network list in configuration {}", configuration.getId(), e);
-            }
-            if (!networks.isEmpty()) {
-                data.setWifiNetworks(networks);
-            }
-        } else if (Boolean.TRUE.equals(configuration.getWifiDeviceMac())
+    // A device network replaces the configuration network of the same name
+    private void setWifiNetworks(SyncResponse data, Configuration configuration, Integer deviceId) {
+        Map<String, WifiNetwork> byName = new LinkedHashMap<>();
+        List<WifiNetwork> configured = parseWifiNetworks(configuration.getWifiNetworks(),
+                "configuration " + configuration.getId());
+        if (configuration.getWifiNetworks() == null && Boolean.TRUE.equals(configuration.getWifiDeviceMac())
                 && configuration.getWifiSSID() != null && !configuration.getWifiSSID().trim().isEmpty()) {
             // Configuration saved before the list existed
             WifiNetwork network = new WifiNetwork();
@@ -718,8 +707,21 @@ public class SyncResource {
             network.setPassword(configuration.getWifiPassword());
             network.setSecurityType(configuration.getWifiSecurityType());
             network.setDeviceMac(true);
-            networks.add(network);
+            configured.add(network);
         }
+        for (WifiNetwork network : configured) {
+            byName.put(network.getSsid().trim(), network);
+        }
+        for (WifiNetwork network : parseWifiNetworks(this.unsecureDAO.getDeviceWifiNetworks(deviceId),
+                "device " + deviceId)) {
+            byName.put(network.getSsid().trim(), network);
+        }
+        if (byName.isEmpty()) {
+            return;
+        }
+
+        List<WifiNetwork> networks = new ArrayList<>(byName.values());
+        data.setWifiNetworks(networks);
 
         // Agent 1.2.0 only knows a single network: send the first one which asks for the factory MAC
         for (WifiNetwork network : networks) {
@@ -730,6 +732,15 @@ public class SyncResource {
                 data.setWifiSecurityType(network.getSecurityType());
                 break;
             }
+        }
+    }
+
+    private static List<WifiNetwork> parseWifiNetworks(String json, String owner) {
+        try {
+            return WifiNetwork.parse(json);
+        } catch (IOException e) {
+            logger.warn("Invalid Wi-Fi network list in {}", owner, e);
+            return new ArrayList<>();
         }
     }
 

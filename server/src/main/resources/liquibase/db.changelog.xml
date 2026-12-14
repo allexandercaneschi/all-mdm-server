@@ -2629,4 +2629,14 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="14.12.26-14:00" author="alltecnologias" context="common">
+        <comment>ALL MDM: Wi-Fi networks of a single device (JSON)</comment>
+        <sql>
+            ALTER TABLE devices ADD COLUMN wifiNetworks TEXT;
+        </sql>
+        <rollback>
+            ALTER TABLE devices DROP COLUMN wifiNetworks;
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

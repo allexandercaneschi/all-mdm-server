@@ -89,6 +89,58 @@
             </div>
         </div>
 
+        <!-- ALL MDM: Wi-Fi networks of this device -->
+        <div class='form-group' ng-if="wifiLoaded">
+            <label class='col-sm-4 control-label' localized>form.device.wifi</label>
+            <div class='col-sm-8'>
+                <div ng-repeat='network in wifiNetworks' style='margin-bottom: 12px'>
+                    <div class='row' style='margin-bottom: 4px'>
+                        <div class='col-sm-6'>
+                            <input ng-model='network.ssid' type='text' class='form-control' maxlength="32"
+                                   localized-placeholder='form.configuration.settings.mdm.component.wifi.ssid'/>
+                        </div>
+                        <div class='col-sm-6'>
+                            <input ng-model='network.password' type='text' class='form-control' maxlength="64"
+                                   autocomplete="off" localized-placeholder='form.configuration.settings.mdm.component.wifi.password'/>
+                        </div>
+                    </div>
+                    <div class='row'>
+                        <div class='col-sm-5'>
+                            <select class='form-control' ng-model='network.securityType'
+                                    ng-options="type for type in ['WPA', 'NONE']"
+                                    localized-title='form.configuration.settings.mdm.component.wifi.security'></select>
+                        </div>
+                        <div class='col-sm-5'>
+                            <label class='checkbox-inline' localized-title='form.configuration.settings.mdm.component.wifi.devicemac.hint'>
+                                <input ng-model='network.deviceMac' type='checkbox'/>
+                                <span localized>form.configuration.settings.mdm.component.wifi.devicemac</span>
+                            </label>
+                        </div>
+                        <div class='col-sm-2'>
+                            <button type='button' class='btn btn-default' ng-click='removeWifiNetwork($index)'
+                                    localized-title='button.delete'>
+                                <span class='glyphicon glyphicon-trash'></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button type='button' class='btn btn-default' ng-click='addWifiNetwork()'>
+                    <span class='glyphicon glyphicon-plus'></span>
+                    <span localized>form.configuration.settings.mdm.component.wifi.add</span>
+                </button>
+                <div ng-if='hasNewWifiNetworks()' style='margin-top: 10px'>
+                    <p class="field-hint" localized>form.device.wifi.saved</p>
+                    <button type='button' class='btn btn-default' style='margin: 0 5px 5px 0'
+                            ng-repeat='saved in savedWifiNetworks | filter:isNewWifiNetwork'
+                            ng-click='importWifiNetwork(saved)'>
+                        <span class='glyphicon glyphicon-import'></span>
+                        {{saved.ssid}}
+                    </button>
+                </div>
+                <p class="field-hint" localized>form.device.wifi.hint</p>
+            </div>
+        </div>
+
         <div class='form-group'>
             <div class='col-sm-offset-4 col-sm-8'>
                 <button type='submit' class='btn btn-default' ng-click='save()' ng-disabled="loading"

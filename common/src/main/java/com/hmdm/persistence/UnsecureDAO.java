@@ -184,6 +184,11 @@ public class UnsecureDAO {
         this.deviceMapper.updateDeviceInfo(id, info, imeiUpdateTs, publicIp);
     }
 
+    // ALL MDM: used by the device synchronization
+    public String getDeviceWifiNetworks(Integer id) {
+        return this.deviceMapper.getDeviceWifiNetworks(id);
+    }
+
     public void updateDeviceCustomProperties(Integer id, Device device) {
         this.deviceMapper.updateDeviceCustomProperties(id, device.getCustom1(), device.getCustom2(), device.getCustom3());
     }

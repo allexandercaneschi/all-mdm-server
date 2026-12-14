@@ -21,6 +21,7 @@
 
 package com.hmdm.rest.resource;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import java.util.HashMap;
@@ -413,6 +414,46 @@ public class DeviceResource {
             return Response.OK();
         } catch (Exception e) {
             log.error("Failed to send notification on application settings update to device #{}", id, e);
+            return Response.INTERNAL_ERROR();
+        }
+    }
+
+    // =================================================================================================================
+    // ALL MDM: Wi-Fi networks of a single device, added to the ones of its configuration
+    @GET
+    @Path("/{id}/wifiNetworks")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getDeviceWifiNetworks(@PathParam("id") @ApiParam("Device ID") Integer id) {
+        if (!SecurityContext.get().hasPermission("edit_devices")) {
+            return Response.PERMISSION_DENIED();
+        }
+        try {
+            final Map<String, Object> result = new HashMap<>();
+            result.put("networks", WifiNetwork.parse(this.deviceDAO.getDeviceWifiNetworks(id)));
+            result.put("saved", this.deviceDAO.getDeviceSavedWifiNetworks(id));
+            return Response.OK(result);
+        } catch (Exception e) {
+            log.error("Failed to retrieve the Wi-Fi networks of device #{}", id, e);
+            return Response.INTERNAL_ERROR();
+        }
+    }
+
+    @POST
+    @Path("/{id}/wifiNetworks")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response saveDeviceWifiNetworks(@PathParam("id") @ApiParam("Device ID") Integer id,
+                                           List<WifiNetwork> networks) {
+        if (!SecurityContext.get().hasPermission("edit_devices")) {
+            return Response.PERMISSION_DENIED();
+        }
+        try {
+            final String json = networks == null || networks.isEmpty()
+                    ? null : new ObjectMapper().writeValueAsString(networks);
+            this.deviceDAO.updateDeviceWifiNetworks(id, json);
+            this.pushService.notifyDeviceOnSettingUpdate(id);
+            return Response.OK();
+        } catch (Exception e) {
+            log.error("Failed to save the Wi-Fi networks of device #{}", id, e);
             return Response.INTERNAL_ERROR();
         }
     }

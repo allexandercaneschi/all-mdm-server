@@ -10,8 +10,49 @@ angular.module('headwind-kiosk')
             updateDeviceGroupBulk: {url: 'rest/private/devices/groupBulk', method: 'POST'},
             getDeviceApplicationSettings: {url: 'rest/private/devices/:id/applicationSettings', method: 'GET'},
             saveDeviceApplicationSettings: {url: 'rest/private/devices/:id/applicationSettings', method: 'POST'},
-            notifyDeviceOnAppSettingsUpdate: {url: 'rest/private/devices/:id/applicationSettings/notify', method: 'POST'}
+            notifyDeviceOnAppSettingsUpdate: {url: 'rest/private/devices/:id/applicationSettings/notify', method: 'POST'},
+            getDeviceWifiNetworks: {url: 'rest/private/devices/:id/wifiNetworks', method: 'GET'},
+            saveDeviceWifiNetworks: {url: 'rest/private/devices/:id/wifiNetworks', method: 'POST'}
         });
+    })
+    // ALL MDM: rules shared by the Wi-Fi lists of the configuration and of the device
+    .factory('wifiNetworksHelper', function () {
+        return {
+            // Returns {list: [...]} without empty rows, or {error: message key}
+            clean: function (networks) {
+                var list = [];
+                var names = {};
+                for (var i = 0; i < networks.length; i++) {
+                    var network = networks[i];
+                    var ssid = (network.ssid || '').trim();
+                    var password = (network.password || '').trim();
+                    var type = network.securityType || 'WPA';
+                    if (!ssid && !password) {
+                        continue;
+                    }
+                    if (!ssid) {
+                        return {error: 'error.wifi.ssid'};
+                    }
+                    if (names.hasOwnProperty('$' + ssid)) {
+                        return {error: 'error.wifi.duplicate'};
+                    }
+                    names['$' + ssid] = true;
+                    // A bad password would leave the device without Wi-Fi
+                    if (type === 'WPA' && (password || network.deviceMac)
+                        && !(password.length >= 8 && password.length <= 63) && !/^[0-9A-Fa-f]{64}$/.test(password)) {
+                        return {error: 'error.wifi.password'};
+                    }
+                    list.push({ssid: ssid, password: password, securityType: type, deviceMac: network.deviceMac === true});
+                }
+                return {list: list};
+            },
+            // A network reported by a device, ready to receive its password
+            fromSaved: function (saved) {
+                var type = saved.securityType || 'WPA';
+                return {ssid: saved.ssid, password: '', securityType: type,
+                    deviceMac: type === 'WPA' || type === 'NONE'};
+            }
+        };
     })
     .factory('configurationService', function ($resource) {
         return $resource('', {}, {

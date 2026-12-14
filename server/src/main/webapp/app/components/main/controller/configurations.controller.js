@@ -309,7 +309,8 @@ angular.module('headwind-kiosk')
     })
     .controller('ConfigurationEditorController',
         function ($scope, configurationService, settingsService, $stateParams, $state, $rootScope, $window, $timeout,
-                  $transitions, localization, confirmModal, alertService, $modal, appVersionComparisonService, settingsService) {
+                  $transitions, localization, confirmModal, alertService, $modal, appVersionComparisonService, settingsService,
+                  wifiNetworksHelper) {
 
             $scope.successMessage = null;
 
@@ -387,9 +388,7 @@ angular.module('headwind-kiosk')
             };
 
             $scope.importWifiNetwork = function (saved) {
-                var type = saved.securityType || 'WPA';
-                $scope.wifiNetworks.push({ssid: saved.ssid, password: '', securityType: type,
-                    deviceMac: type === 'WPA' || type === 'NONE'});
+                $scope.wifiNetworks.push(wifiNetworksHelper.fromSaved(saved));
                 $scope.configurationForm.$dirty = true;
             };
 
@@ -405,33 +404,12 @@ angular.module('headwind-kiosk')
 
             // Puts the list into the request; returns the key of the error message, if any
             var saveWifiNetworks = function (request) {
-                var list = [];
-                var names = {};
-                var prefix = 'error.wifi.';
-                for (var i = 0; i < $scope.wifiNetworks.length; i++) {
-                    var network = $scope.wifiNetworks[i];
-                    var ssid = (network.ssid || '').trim();
-                    var password = (network.password || '').trim();
-                    var type = network.securityType || 'WPA';
-                    if (!ssid && !password) {
-                        continue;
-                    }
-                    if (!ssid) {
-                        return prefix + 'ssid';
-                    }
-                    if (names.hasOwnProperty('$' + ssid)) {
-                        return prefix + 'duplicate';
-                    }
-                    names['$' + ssid] = true;
-                    // A bad password would leave the device without Wi-Fi
-                    if (type === 'WPA' && (password || network.deviceMac)
-                        && !(password.length >= 8 && password.length <= 63) && !/^[0-9A-Fa-f]{64}$/.test(password)) {
-                        return prefix + 'password';
-                    }
-                    list.push({ssid: ssid, password: password, securityType: type, deviceMac: network.deviceMac === true});
+                var result = wifiNetworksHelper.clean($scope.wifiNetworks);
+                if (result.error) {
+                    return result.error;
                 }
-                var first = list.length > 0 ? list[0] : null;
-                request.wifiNetworks = angular.toJson(list);
+                var first = result.list.length > 0 ? result.list[0] : null;
+                request.wifiNetworks = angular.toJson(result.list);
                 request.wifiSSID = first ? first.ssid : null;
                 request.wifiPassword = first ? first.password : null;
                 request.wifiSecurityType = first ? first.securityType : null;

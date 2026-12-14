@@ -210,4 +210,18 @@ public interface DeviceMapper {
 
     @Select("SELECT id FROM devices")
     List<Integer> getAllDeviceIds();
+
+    // ALL MDM: Wi-Fi networks of a single device
+    @Select("SELECT wifiNetworks FROM devices WHERE id = #{id}")
+    String getDeviceWifiNetworks(@Param("id") Integer id);
+
+    @Update("UPDATE devices SET wifiNetworks = #{wifiNetworks} WHERE id = #{id}")
+    void updateDeviceWifiNetworks(@Param("id") Integer id, @Param("wifiNetworks") String wifiNetworks);
+
+    @Select({"SELECT DISTINCT net ->> 'ssid' AS ssid, net ->> 'securityType' AS securityType " +
+            "FROM devices, jsonb_array_elements(CASE WHEN jsonb_typeof(devices.infojson -> 'savedWifiNetworks') = 'array' " +
+            "                                        THEN devices.infojson -> 'savedWifiNetworks' END) AS net " +
+            "WHERE devices.id = #{id} " +
+            "ORDER BY 1"})
+    List<com.hmdm.rest.json.SavedWifiNetwork> getDeviceSavedWifiNetworks(@Param("id") Integer id);
 }

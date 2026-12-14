@@ -164,6 +164,28 @@ public class DeviceDAO extends AbstractDAO<Device> {
         }
     }
 
+    // ALL MDM: Wi-Fi networks of a single device. Reading the device first checks the access to it
+    public String getDeviceWifiNetworks(int deviceId) {
+        final Device dbDevice
+                = getSingleRecord(() -> this.mapper.getDeviceById(deviceId), SecurityException::onDeviceAccessViolation);
+        return dbDevice == null ? null : this.mapper.getDeviceWifiNetworks(dbDevice.getId());
+    }
+
+    public List<com.hmdm.rest.json.SavedWifiNetwork> getDeviceSavedWifiNetworks(int deviceId) {
+        final Device dbDevice
+                = getSingleRecord(() -> this.mapper.getDeviceById(deviceId), SecurityException::onDeviceAccessViolation);
+        return dbDevice == null ? new ArrayList<>() : this.mapper.getDeviceSavedWifiNetworks(dbDevice.getId());
+    }
+
+    public void updateDeviceWifiNetworks(Integer deviceId, String wifiNetworks) {
+        updateById(
+                deviceId,
+                this.mapper::getDeviceById,
+                device -> this.mapper.updateDeviceWifiNetworks(device.getId(), wifiNetworks),
+                SecurityException::onDeviceAccessViolation
+        );
+    }
+
     public void removeDeviceById(Integer id) {
         updateById(
                 id,
