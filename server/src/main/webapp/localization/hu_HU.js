@@ -295,6 +295,8 @@ document.localization ['hu_HU'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': 'Regisztrációs Wi-Fi-jelszó – hagyd üresen kézi megadáshoz',
     'form.configuration.settings.mdm.component.wifi.security': 'Wi-Fi biztonsági típus',
     'form.configuration.settings.mdm.component.wifi.notice': 'Megjegyzés: ezek a Wi-Fi-beállítások csak a kezdeti regisztrációra vonatkoznak!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': 'Új szerver URL',
     'form.configuration.settings.mdm.component.server.url.placeholder': 'Új MDM kiszolgálóra való migrációhoz használják',
     'form.configuration.settings.mdm.app.content': 'Tartalomalkalmazás',

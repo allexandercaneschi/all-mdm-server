@@ -148,6 +148,8 @@ public class Configuration implements CustomerData, Serializable {
     private String wifiPassword;
     @ApiModelProperty("WiFi security type for provisioning: NONE/WPA/WEP/EAP")
     private String wifiSecurityType;
+    // ALL MDM: connect to the Wi-Fi network above with the factory MAC address (Android 13+)
+    private Boolean wifiDeviceMac;
     @ApiModelProperty("Device encryption")
     private boolean encryptDevice;
     @ApiModelProperty("Additional QR code parameters")
@@ -442,6 +444,14 @@ public class Configuration implements CustomerData, Serializable {
 
     public void setWifiSecurityType(String wifiSecurityType) {
         this.wifiSecurityType = wifiSecurityType;
+    }
+
+    public Boolean getWifiDeviceMac() {
+        return wifiDeviceMac;
+    }
+
+    public void setWifiDeviceMac(Boolean wifiDeviceMac) {
+        this.wifiDeviceMac = wifiDeviceMac;
     }
 
     public boolean isEncryptDevice() {
@@ -897,6 +907,7 @@ public class Configuration implements CustomerData, Serializable {
         copy.setWifiSSID(getWifiSSID());
         copy.setWifiPassword(getWifiPassword());
         copy.setWifiSecurityType(getWifiSecurityType());
+        copy.setWifiDeviceMac(getWifiDeviceMac());
         copy.setEncryptDevice(isEncryptDevice());
         copy.setQrParameters(getQrParameters());
         copy.setAdminExtras(getAdminExtras());

@@ -295,6 +295,8 @@ document.localization ['es_ES'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': 'Contraseña WiFi de provisionamiento - dejar en blanco para ingresar manualmente',
     'form.configuration.settings.mdm.component.wifi.security': 'Tipo de seguridad WiFi',
     'form.configuration.settings.mdm.component.wifi.notice': 'Aviso: ¡estas configuraciónes de WiFi se aplican solo a la inscripción inicial!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': 'URL del servidor',
     'form.configuration.settings.mdm.component.server.url.placeholder': 'Usado para la migracion a un nuevo servidor MDM',
     'form.configuration.settings.mdm.app.content': 'Aplicacion de Contenido',

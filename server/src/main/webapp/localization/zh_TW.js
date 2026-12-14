@@ -295,6 +295,8 @@ document.localization ['zh_TW'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder':"註冊WiFi通行證-留空以手動輸入",
     'form.configuration.settings.mdm.component.wifi.security':"WiFi安全類型",
     'form.configuration.settings.mdm.component.wifi.notice' : "注意這些WiFi設置僅適用於初始註冊！",
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url':"新服務器網址",
     'form.configuration.settings.mdm.component.server.url.placeholder':"用於遷移到新的MDM服務器",
     'form.configuration.settings.mdm.app.content':"應用程式內容",

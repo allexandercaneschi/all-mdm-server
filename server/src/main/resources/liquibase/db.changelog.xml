@@ -2609,4 +2609,14 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="14.12.26-10:00" author="alltecnologias" context="common">
+        <comment>ALL MDM: use the device (factory) MAC address on the configured Wi-Fi network</comment>
+        <sql>
+            ALTER TABLE configurations ADD COLUMN wifiDeviceMac BOOLEAN;
+        </sql>
+        <rollback>
+            ALTER TABLE configurations DROP COLUMN wifiDeviceMac;
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

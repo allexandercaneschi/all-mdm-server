@@ -249,6 +249,19 @@ public class SyncResponse implements Serializable, SyncResponseInt {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String restrictions;
 
+    @ApiModelProperty("Connect to the Wi-Fi network below with the factory MAC address")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Boolean wifiDeviceMac;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String wifiSsid;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String wifiPassword;
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private String wifiSecurityType;
+
     @ApiModelProperty(value = "Custom property #1 if it is being sent to device")
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String custom1;
@@ -902,5 +915,37 @@ public class SyncResponse implements Serializable, SyncResponseInt {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Boolean getWifiDeviceMac() {
+        return wifiDeviceMac;
+    }
+
+    public void setWifiDeviceMac(Boolean wifiDeviceMac) {
+        this.wifiDeviceMac = wifiDeviceMac;
+    }
+
+    public String getWifiSsid() {
+        return wifiSsid;
+    }
+
+    public void setWifiSsid(String wifiSsid) {
+        this.wifiSsid = wifiSsid;
+    }
+
+    public String getWifiPassword() {
+        return wifiPassword;
+    }
+
+    public void setWifiPassword(String wifiPassword) {
+        this.wifiPassword = wifiPassword;
+    }
+
+    public String getWifiSecurityType() {
+        return wifiSecurityType;
+    }
+
+    public void setWifiSecurityType(String wifiSecurityType) {
+        this.wifiSecurityType = wifiSecurityType;
     }
 }

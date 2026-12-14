@@ -290,6 +290,8 @@ document.localization ['vi_VN'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': 'Mật khẩu WiFi để đăng ký – để trống để nhập thủ công',
     'form.configuration.settings.mdm.component.wifi.security': 'Loại bảo mật WiFi',
     'form.configuration.settings.mdm.component.wifi.notice': 'Lưu ý: các cài đặt WiFi này chỉ áp dụng cho lần đăng ký ban đầu!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': 'URL máy chủ mới',
     'form.configuration.settings.mdm.component.server.url.placeholder': 'Dùng để di chuyển sang máy chủ MDM mới',
     'form.configuration.settings.mdm.app.content': 'Ứng dụng nội dung',

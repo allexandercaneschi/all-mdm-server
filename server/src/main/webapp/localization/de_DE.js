@@ -295,6 +295,8 @@ document.localization ['de_DE'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': 'WiFi-Pass für Registrierung - leer lassen, manuell eingeben',
     'form.configuration.settings.mdm.component.wifi.security': 'WiFi-Sicherheitstyp',
     'form.configuration.settings.mdm.component.wifi.notice': 'Hinweis: Diese WLAN-Einstellungen gelten nur für die Erstregistrierung!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': 'Neue Server-URL',
     'form.configuration.settings.mdm.component.server.url.placeholder': 'Wird für die Migration auf einen neuen MDM-Server verwendet',
     'form.configuration.settings.mdm.app.content': 'Inhaltsanwendung',

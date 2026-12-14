@@ -115,6 +115,7 @@ public interface ConfigurationMapper {
             "wifiSSID=#{wifiSSID}, " +
             "wifiPassword=#{wifiPassword}, " +
             "wifiSecurityType=#{wifiSecurityType}, " +
+            "wifiDeviceMac=#{wifiDeviceMac}, " +
             "encryptDevice=#{encryptDevice}, " +
             "qrParameters=#{qrParameters}, " +
             "adminExtras=#{adminExtras}, " +

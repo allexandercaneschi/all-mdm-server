@@ -295,6 +295,8 @@ document.localization[ 'ru_RU' ] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': 'WiFi пароль - оставьте пустым для ручного ввода',
     'form.configuration.settings.mdm.component.wifi.security': 'Тип защиты WiFi',
     'form.configuration.settings.mdm.component.wifi.notice': 'Внимание: настройки WiFi применяются только для начальной регистрации устройства!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': 'URL нового сервера',
     'form.configuration.settings.mdm.component.server.url.placeholder': 'Заполняется при миграции на новый MDM сервер',
     'form.configuration.settings.mdm.app.content': 'Контентное приложение',

@@ -295,6 +295,8 @@ document.localization ['ar_AE'] = {
     "form.configuration.settings.mdm.component.wifi.password.placeholder": 'اتركه فارغًا للدخول يدويًا - WiFi تسجيل مرور',
     "form.configuration.settings.mdm.component.wifi.security": 'WiFi نوع أمان',
     'form.configuration.settings.mdm.component.wifi.notice': 'ملاحظة: يتم تطبيق إعدادات WiFi هذه على التسجيل الأولي فقط!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     "form.configuration.settings.mdm.component.server.url": 'للخادم الجديد URL عنوان',
     "form.configuration.settings.mdm.component.server.url.placeholder": 'جديد MDM يُستخدم للترحيل إلى خادم',
     "form.configuration.settings.mdm.app.content": 'تطبيق المحتوى',

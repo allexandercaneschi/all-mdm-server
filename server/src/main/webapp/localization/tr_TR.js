@@ -295,6 +295,8 @@ document.localization ['tr_TR'] = {
 	'form.configuration.settings.mdm.component.wifi.password.placeholder': 'Kayıt WiFi şifresi - manuel olarak girmek için boş bırakın',
 	'form.configuration.settings.mdm.component.wifi.security': 'WiFi güvenlik türü',
 	'form.configuration.settings.mdm.component.wifi.notice': 'Uyarı: bu WiFi ayarları yalnızca ilk kayda uygulanır!',
+	'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+	'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
 	'form.configuration.settings.mdm.component.server.url': 'Yeni sunucu URL\'si',
 	'form.configuration.settings.mdm.component.server.url.placeholder': 'Yeni bir MDM sunucusuna geçiş için kullanılır',
 	'form.configuration.settings.mdm.app.content': 'İçerik uygulaması',

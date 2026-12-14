@@ -295,6 +295,8 @@ document.localization ['ja_JP'] = {
     'form.configuration.settings.mdm.component.wifi.password.placeholder': '登録 WiFi パス - 空のままにして手動で入力してください',
     'form.configuration.settings.mdm.component.wifi.security': 'WiFi セキュリティ タイプ',
     'form.configuration.settings.mdm.component.wifi.notice': '注意: これらの WiFi 設定は初回登録のみに適用されます!',
+    'form.configuration.settings.mdm.component.wifi.devicemac': 'Use the device MAC address',
+    'form.configuration.settings.mdm.component.wifi.devicemac.hint': 'Android 13+. The agent replaces the saved network with this name by one that uses the factory MAC. Check the password: if it is wrong, the device loses Wi-Fi.',
     'form.configuration.settings.mdm.component.server.url': '新しいサーバーの URL',
     'form.configuration.settings.mdm.component.server.url.placeholder': '新しいMDM サーバーへの移行に使用',
     'form.configuration.settings.mdm.app.content': 'コンテンツアプリケーション',

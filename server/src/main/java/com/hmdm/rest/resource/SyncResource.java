@@ -421,6 +421,15 @@ public class SyncResource {
         data.setKioskScreenOn(configuration.getKioskScreenOn() != null && configuration.getKioskScreenOn() ? true : null);
         data.setRestrictions(configuration.getRestrictions());
 
+        // ALL MDM: the Wi-Fi credentials are only sent when the factory MAC option is enabled
+        if (Boolean.TRUE.equals(configuration.getWifiDeviceMac())
+                && configuration.getWifiSSID() != null && !configuration.getWifiSSID().trim().isEmpty()) {
+            data.setWifiDeviceMac(true);
+            data.setWifiSsid(configuration.getWifiSSID());
+            data.setWifiPassword(configuration.getWifiPassword());
+            data.setWifiSecurityType(configuration.getWifiSecurityType());
+        }
+
         if (settings != null) {
             if (settings.isCustomSend1()) {
                 data.setCustom1(dbDevice.getCustom1());
