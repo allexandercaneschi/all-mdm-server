@@ -2619,4 +2619,14 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="14.12.26-12:00" author="alltecnologias" context="common">
+        <comment>ALL MDM: list of Wi-Fi networks of the configuration (JSON)</comment>
+        <sql>
+            ALTER TABLE configurations ADD COLUMN wifiNetworks TEXT;
+        </sql>
+        <rollback>
+            ALTER TABLE configurations DROP COLUMN wifiNetworks;
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

@@ -340,6 +340,105 @@ angular.module('headwind-kiosk')
                 });
             };
 
+            // ALL MDM: Wi-Fi networks of the configuration
+            $scope.wifiNetworks = [];
+
+            var loadWifiNetworks = function () {
+                var list = null;
+                try {
+                    list = angular.fromJson($scope.configuration.wifiNetworks || 'null');
+                } catch (e) {
+                    console.error('Invalid Wi-Fi network list', e);
+                }
+                if (!angular.isArray(list)) {
+                    // Configuration saved before the list existed
+                    list = [];
+                    if ($scope.configuration.wifiSSID) {
+                        list.push({
+                            ssid: $scope.configuration.wifiSSID,
+                            password: $scope.configuration.wifiPassword,
+                            securityType: $scope.configuration.wifiSecurityType || 'WPA',
+                            deviceMac: $scope.configuration.wifiDeviceMac === true
+                        });
+                    }
+                }
+                $scope.wifiNetworks = list;
+            };
+
+            // Networks the devices of this configuration already have saved (no passwords)
+            $scope.savedWifiNetworks = [];
+
+            var loadSavedWifiNetworks = function (id) {
+                configurationService.getSavedWifiNetworks({"id": id}, function (response) {
+                    if (response.status === 'OK') {
+                        $scope.savedWifiNetworks = response.data;
+                    }
+                });
+            };
+
+            $scope.isNewWifiNetwork = function (saved) {
+                return !$scope.wifiNetworks.some(function (network) {
+                    return (network.ssid || '').trim() === saved.ssid;
+                });
+            };
+
+            $scope.hasNewWifiNetworks = function () {
+                return $scope.savedWifiNetworks.some($scope.isNewWifiNetwork);
+            };
+
+            $scope.importWifiNetwork = function (saved) {
+                var type = saved.securityType || 'WPA';
+                $scope.wifiNetworks.push({ssid: saved.ssid, password: '', securityType: type,
+                    deviceMac: type === 'WPA' || type === 'NONE'});
+                $scope.configurationForm.$dirty = true;
+            };
+
+            $scope.addWifiNetwork = function () {
+                $scope.wifiNetworks.push({ssid: '', password: '', securityType: 'WPA', deviceMac: true});
+                $scope.configurationForm.$dirty = true;
+            };
+
+            $scope.removeWifiNetwork = function (index) {
+                $scope.wifiNetworks.splice(index, 1);
+                $scope.configurationForm.$dirty = true;
+            };
+
+            // Puts the list into the request; returns the key of the error message, if any
+            var saveWifiNetworks = function (request) {
+                var list = [];
+                var names = {};
+                var prefix = 'error.wifi.';
+                for (var i = 0; i < $scope.wifiNetworks.length; i++) {
+                    var network = $scope.wifiNetworks[i];
+                    var ssid = (network.ssid || '').trim();
+                    var password = (network.password || '').trim();
+                    var type = network.securityType || 'WPA';
+                    if (!ssid && !password) {
+                        continue;
+                    }
+                    if (!ssid) {
+                        return prefix + 'ssid';
+                    }
+                    if (names.hasOwnProperty('$' + ssid)) {
+                        return prefix + 'duplicate';
+                    }
+                    names['$' + ssid] = true;
+                    // A bad password would leave the device without Wi-Fi
+                    if (type === 'WPA' && (password || network.deviceMac)
+                        && !(password.length >= 8 && password.length <= 63) && !/^[0-9A-Fa-f]{64}$/.test(password)) {
+                        return prefix + 'password';
+                    }
+                    list.push({ssid: ssid, password: password, securityType: type, deviceMac: network.deviceMac === true});
+                }
+                var first = list.length > 0 ? list[0] : null;
+                request.wifiNetworks = angular.toJson(list);
+                request.wifiSSID = first ? first.ssid : null;
+                request.wifiPassword = first ? first.password : null;
+                request.wifiSecurityType = first ? first.securityType : null;
+                request.wifiDeviceMac = first ? first.deviceMac : false;
+                return null;
+            };
+
             $scope.localizeRenewVersionTitle = function (application) {
                 let localizedText = localization.localize('configuration.app.version.upgrade.message')
                     .replace('${installedVersion}', application.version)
@@ -768,6 +867,12 @@ angular.module('headwind-kiosk')
                         request.orientation = null;
                     }
 
+                    var wifiError = saveWifiNetworks(request);
+                    if (wifiError) {
+                        $scope.errorMessage = localization.localize(wifiError);
+                        return;
+                    }
+
                     configurationService.updateConfiguration(request, function (response) {
                         if (response.status === 'OK') {
                             $scope.saved = true;
@@ -777,6 +882,7 @@ angular.module('headwind-kiosk')
                             } else {
                                 $scope.successMessage = localization.localize('success.configuration.saved');
                                 $scope.configuration = response.data;
+                                loadWifiNetworks();
 
                                 if ($scope.configuration.timeZone === null) {
                                     $scope.configuration.timeZoneMode = 'default';
@@ -1294,6 +1400,8 @@ angular.module('headwind-kiosk')
                 configurationService.getById({"id": configId}, function (response) {
                     if (response.data) {
                         $scope.configuration = response.data;
+                        loadWifiNetworks();
+                        loadSavedWifiNetworks(response.data.id);
 
                         filterApplicationSettings();
                         filterFiles();

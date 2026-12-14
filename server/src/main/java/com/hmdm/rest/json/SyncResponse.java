@@ -253,6 +253,10 @@ public class SyncResponse implements Serializable, SyncResponseInt {
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Boolean wifiDeviceMac;
 
+    @ApiModelProperty("Wi-Fi networks to register on the device")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private java.util.List<WifiNetwork> wifiNetworks;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String wifiSsid;
 
@@ -923,6 +927,14 @@ public class SyncResponse implements Serializable, SyncResponseInt {
 
     public void setWifiDeviceMac(Boolean wifiDeviceMac) {
         this.wifiDeviceMac = wifiDeviceMac;
+    }
+
+    public java.util.List<WifiNetwork> getWifiNetworks() {
+        return wifiNetworks;
+    }
+
+    public void setWifiNetworks(java.util.List<WifiNetwork> wifiNetworks) {
+        this.wifiNetworks = wifiNetworks;
     }
 
     public String getWifiSsid() {

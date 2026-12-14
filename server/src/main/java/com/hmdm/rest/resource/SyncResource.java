@@ -69,6 +69,7 @@ import com.hmdm.persistence.domain.Configuration;
 import com.hmdm.persistence.domain.Device;
 import com.hmdm.persistence.domain.Settings;
 import org.slf4j.Logger;
+import java.io.IOException;
 import org.slf4j.LoggerFactory;
 
 /**
@@ -421,14 +422,8 @@ public class SyncResource {
         data.setKioskScreenOn(configuration.getKioskScreenOn() != null && configuration.getKioskScreenOn() ? true : null);
         data.setRestrictions(configuration.getRestrictions());
 
-        // ALL MDM: the Wi-Fi credentials are only sent when the factory MAC option is enabled
-        if (Boolean.TRUE.equals(configuration.getWifiDeviceMac())
-                && configuration.getWifiSSID() != null && !configuration.getWifiSSID().trim().isEmpty()) {
-            data.setWifiDeviceMac(true);
-            data.setWifiSsid(configuration.getWifiSSID());
-            data.setWifiPassword(configuration.getWifiPassword());
-            data.setWifiSecurityType(configuration.getWifiSecurityType());
-        }
+        // ALL MDM: Wi-Fi networks of the configuration
+        setWifiNetworks(data, configuration);
 
         if (settings != null) {
             if (settings.isCustomSend1()) {
@@ -697,6 +692,45 @@ public class SyncResource {
         result.addAll(morePreferred);
 
         return result;
+    }
+
+    private static void setWifiNetworks(SyncResponse data, Configuration configuration) {
+        List<WifiNetwork> networks = new ArrayList<>();
+        String json = configuration.getWifiNetworks();
+        if (json != null && !json.trim().isEmpty()) {
+            try {
+                for (WifiNetwork network : new ObjectMapper().readValue(json, WifiNetwork[].class)) {
+                    if (network.getSsid() != null && !network.getSsid().trim().isEmpty()) {
+                        networks.add(network);
+                    }
+                }
+            } catch (IOException e) {
+                logger.warn("Invalid Wi-Fi network list in configuration {}", configuration.getId(), e);
+            }
+            if (!networks.isEmpty()) {
+                data.setWifiNetworks(networks);
+            }
+        } else if (Boolean.TRUE.equals(configuration.getWifiDeviceMac())
+                && configuration.getWifiSSID() != null && !configuration.getWifiSSID().trim().isEmpty()) {
+            // Configuration saved before the list existed
+            WifiNetwork network = new WifiNetwork();
+            network.setSsid(configuration.getWifiSSID());
+            network.setPassword(configuration.getWifiPassword());
+            network.setSecurityType(configuration.getWifiSecurityType());
+            network.setDeviceMac(true);
+            networks.add(network);
+        }
+
+        // Agent 1.2.0 only knows a single network: send the first one which asks for the factory MAC
+        for (WifiNetwork network : networks) {
+            if (network.isDeviceMac()) {
+                data.setWifiDeviceMac(true);
+                data.setWifiSsid(network.getSsid());
+                data.setWifiPassword(network.getPassword());
+                data.setWifiSecurityType(network.getSecurityType());
+                break;
+            }
+        }
     }
 
 }

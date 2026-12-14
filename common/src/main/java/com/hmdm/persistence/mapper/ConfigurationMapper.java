@@ -21,6 +21,7 @@
 
 package com.hmdm.persistence.mapper;
 
+import com.hmdm.rest.json.SavedWifiNetwork;
 import java.util.List;
 
 import com.hmdm.persistence.domain.ApplicationSetting;
@@ -116,6 +117,7 @@ public interface ConfigurationMapper {
             "wifiPassword=#{wifiPassword}, " +
             "wifiSecurityType=#{wifiSecurityType}, " +
             "wifiDeviceMac=#{wifiDeviceMac}, " +
+            "wifiNetworks=#{wifiNetworks}, " +
             "encryptDevice=#{encryptDevice}, " +
             "qrParameters=#{qrParameters}, " +
             "adminExtras=#{adminExtras}, " +
@@ -235,4 +237,14 @@ public interface ConfigurationMapper {
 
     @Delete({"DELETE FROM configurationFiles WHERE configurationId = #{id}"})
     void removeConfigurationFilesById(@Param("id") Integer configurationId);
+
+    // ALL MDM: Wi-Fi networks reported by the devices of a configuration
+    @Select({"SELECT net ->> 'ssid' AS ssid, net ->> 'securityType' AS securityType, " +
+            "       COUNT(DISTINCT devices.id) AS devices " +
+            "FROM devices, jsonb_array_elements(CASE WHEN jsonb_typeof(devices.infojson -> 'savedWifiNetworks') = 'array' " +
+            "                                        THEN devices.infojson -> 'savedWifiNetworks' END) AS net " +
+            "WHERE devices.configurationId = #{configurationId} " +
+            "GROUP BY 1, 2 " +
+            "ORDER BY 3 DESC, 1"})
+    List<SavedWifiNetwork> getSavedWifiNetworks(@Param("configurationId") Integer configurationId);
 }

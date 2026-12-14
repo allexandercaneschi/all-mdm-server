@@ -19,6 +19,33 @@
         </init-param>
     </filter>
 
+    <!-- ALL MDM: make the browser revalidate the panel files, so an upgrade takes effect at once -->
+    <filter>
+        <filter-name>revalidate-panel</filter-name>
+        <filter-class>org.apache.catalina.filters.ExpiresFilter</filter-class>
+        <init-param>
+            <param-name>ExpiresByType text/html</param-name>
+            <param-value>access plus 0 seconds</param-value>
+        </init-param>
+        <init-param>
+            <param-name>ExpiresByType application/javascript</param-name>
+            <param-value>access plus 0 seconds</param-value>
+        </init-param>
+        <init-param>
+            <param-name>ExpiresByType text/javascript</param-name>
+            <param-value>access plus 0 seconds</param-value>
+        </init-param>
+        <init-param>
+            <param-name>ExpiresByType text/css</param-name>
+            <param-value>access plus 0 seconds</param-value>
+        </init-param>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>revalidate-panel</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
     <filter-mapping>
         <filter-name>guice-filter</filter-name>
         <url-pattern>/*</url-pattern>

@@ -150,6 +150,8 @@ public class Configuration implements CustomerData, Serializable {
     private String wifiSecurityType;
     // ALL MDM: connect to the Wi-Fi network above with the factory MAC address (Android 13+)
     private Boolean wifiDeviceMac;
+    // ALL MDM: JSON list of Wi-Fi networks. The first one is mirrored into the wifi* fields above (QR code)
+    private String wifiNetworks;
     @ApiModelProperty("Device encryption")
     private boolean encryptDevice;
     @ApiModelProperty("Additional QR code parameters")
@@ -452,6 +454,14 @@ public class Configuration implements CustomerData, Serializable {
 
     public void setWifiDeviceMac(Boolean wifiDeviceMac) {
         this.wifiDeviceMac = wifiDeviceMac;
+    }
+
+    public String getWifiNetworks() {
+        return wifiNetworks;
+    }
+
+    public void setWifiNetworks(String wifiNetworks) {
+        this.wifiNetworks = wifiNetworks;
     }
 
     public boolean isEncryptDevice() {
@@ -908,6 +918,7 @@ public class Configuration implements CustomerData, Serializable {
         copy.setWifiPassword(getWifiPassword());
         copy.setWifiSecurityType(getWifiSecurityType());
         copy.setWifiDeviceMac(getWifiDeviceMac());
+        copy.setWifiNetworks(getWifiNetworks());
         copy.setEncryptDevice(isEncryptDevice());
         copy.setQrParameters(getQrParameters());
         copy.setAdminExtras(getAdminExtras());

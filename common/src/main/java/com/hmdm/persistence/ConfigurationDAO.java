@@ -237,6 +237,11 @@ public class ConfigurationDAO extends AbstractLinkedDAO<Configuration, Applicati
     }
 
     @Transactional
+    // ALL MDM: the caller must have checked the access to the configuration
+    public java.util.List<com.hmdm.rest.json.SavedWifiNetwork> getSavedWifiNetworks(Integer configurationId) {
+        return this.mapper.getSavedWifiNetworks(configurationId);
+    }
+
     public Configuration getConfigurationByIdFull(Integer id) {
         final Configuration configuration = getSingleRecord(() -> this.mapper.getConfigurationById(id), SecurityException::onConfigurationAccessViolation);
         if (configuration != null) {

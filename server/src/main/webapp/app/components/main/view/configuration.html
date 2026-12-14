@@ -825,45 +825,51 @@
                         </div>
                     </div>
 
+                    <!-- ALL MDM: Wi-Fi networks -->
                     <div class='form-group'>
-                        <label class='col-sm-3 control-label' localized>form.configuration.settings.mdm.component.wifi.ssid</label>
+                        <label class='col-sm-3 control-label' localized>form.configuration.settings.mdm.component.wifi.list</label>
                         <div class='col-sm-9'>
-                            <input ng-model='configuration.wifiSSID'
-                                   name="c_wifiSSID" type='text' class='form-control' maxlength="512"
-                                   localized-placeholder='form.configuration.settings.mdm.component.wifi.ssid.placeholder'/>
-                        </div>
-                    </div>
-
-                    <div class='form-group'>
-                        <label class='col-sm-3 control-label' localized>form.configuration.settings.mdm.component.wifi.password</label>
-                        <div class='col-sm-9'>
-                            <input ng-model='configuration.wifiPassword'
-                                   name="c_wifiPassword" type='text' class='form-control' maxlength="512"
-                                   localized-placeholder='form.configuration.settings.mdm.component.wifi.password.placeholder'/>
-                        </div>
-                    </div>
-
-                    <div class='form-group'>
-                        <label class='col-sm-3 control-label' localized>form.configuration.settings.mdm.component.wifi.security</label>
-                        <div class='col-sm-9'>
-                            <select class='form-control' id="wifiSecurityType" name="c_wifiSecurityType"
-                                    ng-model='configuration.wifiSecurityType'>
-                                <option ng-value="'WPA'" ng-selected="configuration.wifiSecurityType === 'WPA'">WPA</option>
-                                <option ng-value="'WEP'" ng-selected="configuration.wifiSecurityType === 'WEP'">WEP</option>
-                                <option ng-value="'EAP'" ng-selected="configuration.wifiSecurityType === 'EAP'">EAP</option>
-                                <option ng-value="'NONE'" ng-selected="configuration.wifiSecurityType === 'NONE'">NONE</option>
-                            </select>
-                            <p class="field-hint" localized>form.configuration.settings.mdm.component.wifi.notice</p>
-                        </div>
-                    </div>
-
-                    <div class='form-group'>
-                        <label class='col-sm-3 control-label' localized>form.configuration.settings.mdm.component.wifi.devicemac</label>
-                        <div class='col-sm-1'>
-                            <input ng-model='configuration.wifiDeviceMac' name="c_wifiDeviceMac" type='checkbox' class='form-control'/>
-                        </div>
-                        <div class='col-sm-8'>
-                            <p class="field-hint" localized>form.configuration.settings.mdm.component.wifi.devicemac.hint</p>
+                            <div class='row' ng-repeat='network in wifiNetworks' style='margin-bottom: 10px'>
+                                <div class='col-sm-4'>
+                                    <input ng-model='network.ssid' type='text' class='form-control' maxlength="32"
+                                           localized-placeholder='form.configuration.settings.mdm.component.wifi.ssid'/>
+                                </div>
+                                <div class='col-sm-3'>
+                                    <input ng-model='network.password' type='text' class='form-control' maxlength="64"
+                                           autocomplete="off" localized-placeholder='form.configuration.settings.mdm.component.wifi.password'/>
+                                </div>
+                                <div class='col-sm-2'>
+                                    <select class='form-control' ng-model='network.securityType'
+                                            ng-options="type for type in ['WPA', 'WEP', 'EAP', 'NONE']"
+                                            localized-title='form.configuration.settings.mdm.component.wifi.security'></select>
+                                </div>
+                                <div class='col-sm-2'>
+                                    <label class='checkbox-inline' localized-title='form.configuration.settings.mdm.component.wifi.devicemac.hint'>
+                                        <input ng-model='network.deviceMac' type='checkbox'/>
+                                        <span localized>form.configuration.settings.mdm.component.wifi.devicemac</span>
+                                    </label>
+                                </div>
+                                <div class='col-sm-1'>
+                                    <button type='button' class='btn btn-default' ng-click='removeWifiNetwork($index)'
+                                            localized-title='button.delete'>
+                                        <span class='glyphicon glyphicon-trash'></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type='button' class='btn btn-default' ng-click='addWifiNetwork()'>
+                                <span class='glyphicon glyphicon-plus'></span>
+                                <span localized>form.configuration.settings.mdm.component.wifi.add</span>
+                            </button>
+                            <div ng-if='hasNewWifiNetworks()' style='margin-top: 10px'>
+                                <p class="field-hint" localized>form.configuration.settings.mdm.component.wifi.saved</p>
+                                <button type='button' class='btn btn-default' style='margin: 0 5px 5px 0'
+                                        ng-repeat='saved in savedWifiNetworks | filter:isNewWifiNetwork'
+                                        ng-click='importWifiNetwork(saved)'>
+                                    <span class='glyphicon glyphicon-import'></span>
+                                    {{saved.ssid}} ({{saved.devices}})
+                                </button>
+                            </div>
+                            <p class="field-hint" localized>form.configuration.settings.mdm.component.wifi.list.hint</p>
                         </div>
                     </div>
 

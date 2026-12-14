@@ -16,7 +16,8 @@ O código da Headwind fica intacto; as mudanças se limitam à aparência, aos t
 | `server/src/main/webapp/localization/pt_PT.js` | Textos adaptados para o português do Brasil (o navegador em pt-BR usa este arquivo) |
 | `server/src/main/webapp/app/components/main/controller/summary.controller.js` | Cores do semáforo nos gráficos do resumo |
 | `server/src/main/webapp/app/components/main/controller/configurations.controller.js` | Reconhece o agente ALL (`br.com.alltecnologias.mdm`) ao criar configurações |
-| `Configuration`, `ConfigurationMapper`, `SyncResponse`, `SyncResource`, `db.changelog.xml`, `configuration.html` | Opção "Usar MAC real do aparelho" (coluna `wifiDeviceMac`; o nome e a senha do Wi-Fi só vão ao aparelho com ela marcada) |
+| `Configuration`, `ConfigurationMapper`, `ConfigurationDAO`, `ConfigurationResource`, `SyncResponse`, `SyncResource`, `DeviceInfo`, `WifiNetwork`, `SavedWifiNetwork`, `db.changelog.xml`, `configuration.html`, `configurations.controller.js` | Lista de redes Wi-Fi da configuração (coluna `wifiNetworks`, JSON; a primeira é espelhada em `wifi*` para o QR code) e importação das redes salvas nos aparelhos (só nome e tipo). Os campos `wifiSsid`/`wifiPassword`/`wifiDeviceMac` da sincronização continuam para o agente 1.2.0 |
+| `index.html`, `WEB-INF/web.xml` | O navegador revalida os arquivos do painel (guardava a tradução antiga depois de atualizar) |
 | `.github/workflows/build-war.yml` | Compila o WAR e publica no Releases |
 | `ALL_VERSION` | Versão da ALL (`X.Y.Z`); mude aqui para lançar uma versão nova. A base Headwind vai na descrição da release |
 

@@ -48,6 +48,9 @@ public class DeviceInfo implements Serializable {
     @ApiModelProperty("A list of applications installed on device")
     private List<Application> applications = new LinkedList<>();
 
+    @ApiModelProperty("Wi-Fi networks saved on device (names only)")
+    private List<SavedWifiNetwork> savedWifiNetworks;
+
     @ApiModelProperty("A list of configuraiton files installed on device")
     private List<DeviceConfigurationFile> files = new LinkedList<>();
 
@@ -381,5 +384,13 @@ public class DeviceInfo implements Serializable {
                 ", custom2='" + custom2 + '\'' +
                 ", custom3='" + custom3 + '\'' +
                 '}';
+    }
+
+    public List<SavedWifiNetwork> getSavedWifiNetworks() {
+        return savedWifiNetworks;
+    }
+
+    public void setSavedWifiNetworks(List<SavedWifiNetwork> savedWifiNetworks) {
+        this.savedWifiNetworks = savedWifiNetworks;
     }
 }

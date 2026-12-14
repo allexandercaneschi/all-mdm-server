@@ -18,6 +18,7 @@ angular.module('headwind-kiosk')
             getAllConfigurations: {url: 'rest/private/configurations/search/:value', method: 'GET'},
             getAllConfigNames: {url: 'rest/private/configurations/list', method: 'GET'},
             getById: {url: 'rest/private/configurations/:id', method: 'GET'},
+            getSavedWifiNetworks: {url: 'rest/private/configurations/:id/wifi-networks', method: 'GET'},
             getAllTypicalConfigurations: {url: 'rest/private/configurations/typical/search/:value', method: 'GET'},
             updateConfiguration: {url: 'rest/private/configurations', method: 'PUT'},
             copyConfiguration: {url: 'rest/private/configurations/copy', method: 'PUT'},

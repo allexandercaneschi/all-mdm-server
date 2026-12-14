@@ -356,6 +356,21 @@ public class ConfigurationResource {
         return Response.OK(configurationById);
     }
 
+    // =================================================================================================================
+    // ALL MDM: Wi-Fi networks saved on the devices of the configuration, to help filling the list
+    @GET
+    @Path("/{id}/wifi-networks")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getSavedWifiNetworks(@PathParam("id") Integer id) {
+        if (!SecurityContext.get().hasPermission("configurations") ||
+                !configurationDAO.hasConfigurationAccess(id)) {
+            log.error("Unauthorized attempt to access the configuration " + id);
+            return Response.PERMISSION_DENIED();
+        }
+
+        return Response.OK(configurationDAO.getSavedWifiNetworks(id));
+    }
+
     /**
      * <p>Gets the configuration referenced by the specified ID from DB.</p>
      *
